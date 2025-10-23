@@ -1,0 +1,214 @@
+/* ===== Layout específico para la página de mapa ===== */
+.map-layout {
+    position: relative;
+    height: 100vh;
+    padding-top: 0; /* quita el antiguo padding */
+}
+
+/* Recolocar y centrar verticalmente los paneles laterales en esta página */
+.map-left,
+.map-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: none; /* sin fondo */
+    box-shadow: none; /* sin sombras */
+}
+
+/* Anchos laterales un poco más finos para dar más aire al mapa */
+.map-left {
+    left: 0;
+    width: 16%;
+    border-right: 1px solid rgba(30, 136, 229, 0.25);
+}
+.map-right {
+    right: 0;
+    width: 16%;
+    border-left: 1px solid rgba(255, 152, 0, 0.25);
+}
+
+/* Contenedor del mapa al centro con estilo HUD */
+.map-container {
+    position: relative;
+    margin: 105px auto 20px; /* empuja el mapa debajo del header */
+    width: 68%;
+    height: calc(100vh - 180px);
+    border: 2px solid #1e88e5;
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(30, 136, 229, 0.35);
+    overflow: hidden;
+    backdrop-filter: blur(1px);
+    background: rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+:root {
+    --header-height: 85px; /* ajusta este valor según tu header real */
+}
+/* Título del mapa */
+.map-title {
+    text-align: center;
+    padding: 1rem 1rem 0.7rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(30, 136, 229, 0.3);
+    flex-shrink: 0;
+    margin-top: 30px; /* 🔹 empuja el título justo debajo del header */
+}
+
+.map-title h1 {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: #1e88e5;
+    margin-bottom: 0.35rem;
+}
+.map-title p {
+    font-size: 0.9rem;
+    color: #bfcde6;
+}
+
+/* El mapa ocupa el resto del contenedor */
+#map {
+    flex-grow: 1;
+    width: 100%;
+}
+
+/* Terminal de la izquierda (mismo estilo base, centrado vertical) */
+#terminal-left {
+    padding: 1rem;
+    color: #89c4ff;
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    overflow: hidden;
+}
+#terminal-left p {
+    margin: 0.25rem 0;
+    white-space: nowrap;
+}
+
+/* Panel derecho: listas */
+#panel-right {
+    padding: 1rem;
+    color: #bfe1ff;
+    font-family: "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    overflow: hidden;
+    text-align: left; /* mejor legibilidad para noticias/entradas */
+}
+.panel-title {
+    color: #ff9800;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+}
+#panel-right ul {
+    list-style: none;
+    padding-left: 0;
+}
+#panel-right li {
+    margin: 0.35rem 0;
+    overflow-wrap: anywhere; /* evita desbordes */
+    white-space: normal;
+}
+.separator {
+    margin: 0.75rem 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #1e88e5, transparent);
+    opacity: 0.5;
+}
+
+/* ===== Animación de rutas (líneas con dash que se mueven) ===== */
+.leaflet-overlay-pane .route-anim {
+    stroke-dasharray: 10 12;
+    animation: dashmove 2.2s linear infinite;
+}
+@keyframes dashmove {
+    to {
+        stroke-dashoffset: -22;
+    }
+}
+
+/* ===== Marcadores de zona segura con pulso ===== */
+.pulse {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(76, 175, 80, 0.9);
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.8);
+}
+.pulse::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(76, 175, 80, 0.8);
+    border-radius: 50%;
+    animation: pulsing 1.8s ease-out infinite;
+}
+@keyframes pulsing {
+    0% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    70% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.9);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.1);
+    }
+}
+
+/* ===== Efecto de alerta sutil en items nuevos ===== */
+@keyframes alertFlash {
+    0% {
+        color: #ff9800;
+        text-shadow: 0 0 5px rgba(255, 152, 0, 0.6);
+    }
+    50% {
+        color: #ffe082;
+        text-shadow: 0 0 14px rgba(255, 200, 50, 0.9);
+    }
+    100% {
+        color: #ff9800;
+        text-shadow: 0 0 5px rgba(255, 152, 0, 0.6);
+    }
+}
+.alert-item {
+    animation: alertFlash 1.5s ease-in-out;
+}
+
+/* Rutas con brillo pulsante */
+.route-glow {
+    filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* ===== Ajustes responsive mínimos ===== */
+@media (max-width: 1200px) {
+    .map-left,
+    .map-right {
+        display: none;
+    }
+    .map-container {
+        width: 92%;
+        height: calc(100vh - 140px);
+    }
+    .map-title h1 {
+        font-size: 1rem;
+    }
+    .map-title p {
+        font-size: 0.85rem;
+    }
+}

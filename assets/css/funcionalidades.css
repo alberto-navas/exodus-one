@@ -1,0 +1,238 @@
+.func-layout {
+    padding-top: 110px;
+    text-align: center;
+    color: #bfe1ff;
+    font-family: "Orbitron", sans-serif;
+}
+
+.intro h1 {
+    font-size: 1.8rem;
+    color: #1e88e5;
+    letter-spacing: 2px;
+}
+
+.intro p {
+    color: #9bb5d4;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
+
+/* ====== TARJETAS ====== */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.card {
+    background: transparent;
+    width: 260px;
+    height: 340px;
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(30, 136, 229, 0.4);
+    border-radius: 10px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-shadow: 0 0 10px rgba(30, 136, 229, 0.25);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.card-front h2 {
+    margin: 0.5rem 0;
+    font-size: 1.4rem;
+}
+
+.card-front p {
+    font-size: 0.95rem;
+    color: #aac3e8;
+}
+
+/* ==== CÍRCULOS SVG HUD ==== */
+.circle-svg {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 70px;
+    animation: pulseHUD 3s infinite ease-in-out;
+    pointer-events: none;
+}
+
+.circle-svg svg {
+    width: 100%;
+    height: 100%;
+    animation: rotateHUD 10s linear infinite;
+}
+
+@keyframes pulseHUD {
+    0%,
+    100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.15);
+        opacity: 0.5;
+    }
+}
+
+@keyframes rotateHUD {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Colores por tipo */
+.circle-civil svg {
+    filter: drop-shadow(0 0 6px rgba(100, 181, 246, 0.6));
+}
+.circle-vip svg {
+    filter: drop-shadow(0 0 6px rgba(255, 193, 7, 0.6));
+}
+.circle-esencial svg {
+    filter: drop-shadow(0 0 6px rgba(129, 199, 132, 0.6));
+}
+
+/* Círculo HUD decorativo debajo del texto */
+.card-front::after {
+    content: "";
+    position: absolute;
+    bottom: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 1px solid rgba(100, 181, 246, 0.4);
+    background: radial-gradient(circle, rgba(100, 181, 246, 0.25) 10%, transparent 70%);
+    animation: pulseHUD 2.5s infinite ease-in-out;
+    pointer-events: none;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.card-civil::after {
+    border-color: rgba(100, 181, 246, 0.6);
+    background: radial-gradient(circle, rgba(100, 181, 246, 0.3) 10%, transparent 70%);
+}
+.card-vip::after {
+    border-color: rgba(255, 193, 7, 0.6);
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.3) 10%, transparent 70%);
+}
+.card-esencial::after {
+    border-color: rgba(129, 199, 132, 0.6);
+    background: radial-gradient(circle, rgba(129, 199, 132, 0.3) 10%, transparent 70%);
+}
+
+@keyframes pulseHUD {
+    0%,
+    100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.25);
+        opacity: 0.3;
+    }
+}
+
+/* Reverso */
+.card-back {
+    transform: rotateY(180deg);
+    font-size: 0.9rem;
+    color: #cfe8ff;
+}
+
+/* Colores específicos por rol */
+.card-civil {
+    border-color: rgba(100, 181, 246, 0.7);
+    box-shadow: 0 0 15px rgba(100, 181, 246, 0.3);
+}
+
+.card-vip {
+    border-color: rgba(255, 193, 7, 0.7);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+}
+
+.card-esencial {
+    border-color: rgba(129, 199, 132, 0.7);
+    box-shadow: 0 0 15px rgba(129, 199, 132, 0.3);
+}
+
+/* ====== BLOQUE TÉCNICO ====== */
+.system-info {
+    margin: 4rem auto;
+    width: 70%;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(30, 136, 229, 0.3);
+    box-shadow: 0 0 15px rgba(30, 136, 229, 0.25);
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.system-info::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(100, 181, 246, 0.08), transparent);
+    animation: scanlight 6s infinite linear;
+}
+
+@keyframes scanlight {
+    0% {
+        left: -100%;
+    }
+    50% {
+        left: 100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.system-info h2 {
+    color: #1e88e5;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.system-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #b8d0f0;
+    text-align: center;
+    max-width: 80%;
+    margin: 0 auto;
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Exodus One - Unidos por la seguridad</title>
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="icon" type="image/png" href="assets/img/logoexodusone.png" />
+    </head>
+    <body>
+        <video autoplay muted loop id="bg-video">
+            <source src="assets/video/hud.mp4" type="video/mp4" />
+        </video>
+        <div class="overlay"></div>
+
+        <header>
+            <img src="assets/img/logoexodusone.png" alt="Exodus One" class="logo" />
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="mapa.html">Mapa</a></li>
+                    <li><a href="funcionalidades.html">Funcionalidades</a></li>
+                    <li><a href="tecnologia.html">Tecnología</a></li>
+                    <li><a href="equipo.html">Equipo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="hud-screen">
+            <!-- Lado Izquierdo: Datos dinámicos -->
+            <div class="hud-left">
+                <div id="terminal-left"></div>
+            </div>
+
+            <!-- Centro -->
+            <div class="hud-center">
+                <h1>EXODUS ONE</h1>
+                <div class="hud-line"></div>
+                <h2>UNIDOS POR LA SEGURIDAD</h2>
+                <p>
+                    Coordinación, tecnología y esperanza en entornos de emergencia. Una plataforma diseñada para guiar a
+                    civiles y equipos de rescate hacia zonas seguras, optimizando rutas en tiempo real y garantizando
+                    comunicación incluso en los peores escenarios.
+                </p>
+                <a href="mapa.html" class="btn">Entrar al mapa</a>
+            </div>
+
+            <!-- Lado Derecho: Datos de estado -->
+            <div class="hud-right">
+                <div id="terminal-right"></div>
+            </div>
+
+            <div class="hud-left">
+                <div id="terminal"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 Exodus One | Unidos por la seguridad</p>
+        </footer>
+
+        <script src="assets/js/terminal.js"></script>
+    </body>
+</html>

@@ -1,0 +1,291 @@
+/* ========== RESET GENERAL ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    background: #000;
+    color: #e0e0e0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* ========== VIDEO DE FONDO ========== */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 13, 16, 0.85);
+    z-index: -1;
+}
+
+/* ========== HEADER ========== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255, 152, 0, 0.3);
+    z-index: 10;
+}
+
+.logo {
+    width: 90px;
+    opacity: 0.9;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+nav a.active {
+    color: #ff9800;
+}
+
+/* ========== HUD PRINCIPAL ========== */
+.hud-screen {
+    position: relative;
+    height: 100vh;
+    padding-top: 100px; /* deja espacio para el header */
+}
+
+/* ===== Panel izquierdo ===== */
+.hud-left {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 18%;
+    color: #89c4ff;
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding: 1rem;
+    border-right: 1px solid rgba(30, 136, 229, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#terminal-left p {
+    margin: 0.3rem 0;
+    white-space: nowrap;
+    animation: fadeInText 0.4s ease-in;
+}
+
+/* ===== Panel central ===== */
+.hud-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centra perfectamente todos los elementos */
+    text-align: center;
+    animation: fadeIn 2s ease forwards;
+    width: 100%;
+    max-width: 700px;
+}
+
+.hud-center h1 {
+    font-size: 4.5rem;
+    color: #0061ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 25px rgba(0, 125, 236, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+@keyframes borderPulse {
+  0% {
+    opacity: 0.5;
+    box-shadow: 0 0 5px rgba(30, 136, 229, 0.4);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px rgba(30, 136, 229, 0.9);
+  }
+  100% {
+    opacity: 0.5;
+    box-shadow: 0 0 5px rgba(30, 136, 229, 0.4);
+  }
+}
+
+.hud-line {
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #1e88e5, #ff9800, transparent);
+    margin: 1rem auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.hud-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 30%;
+    height: 100%;
+    background: rgba(255, 152, 0, 0.7);
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        left: -50%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.hud-center h2 {
+    font-size: 1.6rem;
+    color: #ff9800;
+    letter-spacing: 2px;
+    margin: 1rem 0;
+}
+
+.hud-center p {
+    width: 100%;
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.btn {
+    border: 1px solid #ff9800;
+    color: #ff9800;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background: #ff9800;
+    color: #000;
+}
+
+/* ===== Panel derecho ===== */
+.hud-right {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 18%;
+    color: #89c4ff;
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding: 1rem;
+    border-left: 1px solid rgba(255, 152, 0, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: right;
+}
+
+.hud-right p {
+    text-align: center;
+}
+
+#terminal-right p {
+    margin: 0.3rem 0;
+    white-space: normal; /* Permite saltos de línea */
+    word-wrap: break-word; /* Corta palabras largas si es necesario */
+    overflow-wrap: anywhere; /* Hace que el texto nunca se desborde */
+    animation: fadeInText 0.4s ease-in;
+}
+
+/* ===== Animaciones ===== */
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* ===== EFECTO DE ALERTA ===== */
+@keyframes alertFlash {
+    0% {
+        color: #ff9800;
+        text-shadow: 0 0 5px rgba(255, 152, 0, 0.6);
+    }
+    50% {
+        color: #ffe082;
+        text-shadow: 0 0 15px rgba(255, 200, 50, 0.9);
+    }
+    100% {
+        color: #ff9800;
+        text-shadow: 0 0 5px rgba(255, 152, 0, 0.6);
+    }
+}
+
+/* Aplica a cada nueva línea del feed derecho */
+#terminal-right p.alert {
+    animation: alertFlash 1.5s ease-in-out;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    color: #888;
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 152, 0, 0.2);
+}

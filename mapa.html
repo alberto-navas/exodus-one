@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mapa | Exodus One</title>
+
+        <!-- Estilos globales y específicos del mapa -->
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/map.css" />
+
+        <!-- Leaflet CSS -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+        <link rel="icon" type="image/png" href="assets/img/logoexodusone.png" />
+    </head>
+    <body>
+        <header>
+            <img src="assets/img/logoexodusone.png" alt="Exodus One" class="logo" />
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="mapa.html" class="active">Mapa</a></li>
+                    <li><a href="funcionalidades.html">Funcionalidades</a></li>
+                    <li><a href="tecnologia.html">Tecnología</a></li>
+                    <li><a href="equipo.html">Equipo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <video autoplay muted loop id="bg-video">
+            <source src="assets/video/hud.mp4" type="video/mp4" />
+        </video>
+        <div class="overlay"></div>
+
+        <main class="map-layout">
+            <!-- Panel izquierdo (estado del sistema) -->
+            <aside class="hud-left map-left">
+                <div id="terminal-left"></div>
+            </aside>
+
+            <!-- Contenedor del mapa -->
+            <section class="map-container">
+                <div class="map-title">
+                    <h1>SIMULACIÓN DE EVACUACIÓN</h1>
+                    <div class="hud-line"></div>
+                    <p>Gran Vía (Madrid) — Punto inicial y rutas seguras (~1.5 km)</p>
+                </div>
+                <div id="map"></div>
+            </section>
+
+            <!-- Panel derecho (zonas seguras y riesgos) -->
+            <aside class="hud-right map-right">
+                <div id="panel-right">
+                    <p class="panel-title">[ ZONAS SEGURAS / RIESGOS ]</p>
+                    <ul id="safe-list"></ul>
+                    <div class="separator"></div>
+                    <ul id="risk-list"></ul>
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            <p>© 2025 Exodus One | Unidos por la seguridad</p>
+        </footer>
+
+        <!-- Leaflet JS -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+        <!-- JS específico del mapa -->
+        <script src="assets/js/map.js"></script>
+    </body>
+</html>

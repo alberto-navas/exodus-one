@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Funcionalidades | Exodus One</title>
+
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/funcionalidades.css" />
+        <link rel="icon" type="image/png" href="assets/img/logoexodusone.png" />
+    </head>
+    <body>
+        <header>
+            <img src="assets/img/logoexodusone.png" alt="Exodus One" class="logo" />
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="mapa.html">Mapa</a></li>
+                    <li><a href="funcionalidades.html" class="active">Funcionalidades</a></li>
+                    <li><a href="tecnologia.html">Tecnología</a></li>
+                    <li><a href="equipo.html">Equipo</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <video autoplay muted loop id="bg-video">
+            <source src="assets/video/hud.mp4" type="video/mp4" />
+        </video>
+        <div class="overlay"></div>
+
+        <main class="func-layout">
+            <section class="intro">
+                <h1>FUNCIONALIDADES PRINCIPALES</h1>
+                <p>Acceso y operatividad según rol en situaciones de emergencia.</p>
+            </section>
+
+            <section class="cards-container">
+                <!-- CIVIL -->
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front card-civil">
+                            <h2>CIVIL</h2>
+                            <p>Usuario estándar</p>
+                            <div class="circle-svg circle-civil">
+                                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                    <circle
+                                        cx="32"
+                                        cy="32"
+                                        r="28"
+                                        stroke="rgba(100,181,246,0.6)"
+                                        stroke-width="1.5"
+                                        fill="none" />
+                                    <circle
+                                        cx="32"
+                                        cy="24"
+                                        r="6"
+                                        stroke="rgba(100,181,246,0.8)"
+                                        stroke-width="1.5"
+                                        fill="none" />
+                                    <path
+                                        d="M20 45c0-6 24-6 24 0"
+                                        stroke="rgba(100,181,246,0.6)"
+                                        stroke-width="1.5"
+                                        fill="none" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-back card-civil">
+                            <h3>Acceso civil</h3>
+                            <p>
+                                Acceso limitado al mapa y alertas regionales. La posición se anonimiza y recibe
+                                notificaciones de evacuación o asistencia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIP -->
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front card-vip">
+                            <h2>VIP</h2>
+                            <p>Usuarios prioritarios</p>
+                            <div class="circle-svg circle-vip">
+                                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon
+                                        points="32,4 39,26 62,26 43,40 50,62 32,49 14,62 21,40 2,26 25,26"
+                                        stroke="rgba(255,193,7,0.7)"
+                                        stroke-width="1.5"
+                                        fill="none" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-back card-vip">
+                            <h3>Acceso VIP</h3>
+                            <p>
+                                Acceso prioritario a rutas seguras y canales de comunicación dedicados. Priorización de
+                                transporte y asistencia inmediata.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSONAL ESENCIAL -->
+                <div class="card">
+                    <div class="card-inner">
+                        <div class="card-front card-esencial">
+                            <h2>PERSONAL ESENCIAL</h2>
+                            <p>Emergencias, seguridad y defensa</p>
+                            <div class="circle-svg circle-esencial">
+                                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                    <circle
+                                        cx="32"
+                                        cy="32"
+                                        r="26"
+                                        stroke="rgba(129,199,132,0.7)"
+                                        stroke-width="1.5"
+                                        fill="none" />
+                                    <path
+                                        d="M32 12 L32 52 M12 32 L52 32"
+                                        stroke="rgba(129,199,132,0.8)"
+                                        stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-back card-esencial">
+                            <h3>Acceso táctico</h3>
+                            <p>
+                                Acceso completo a mapas dinámicos, comunicación encriptada y priorización táctica.
+                                Permite coordinación entre unidades y rescates.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="system-info">
+                <h2>SISTEMA DE COORDINACIÓN EXODUS ONE</h2>
+                <p>
+                    El núcleo de Exodus One gestiona la comunicación y priorización de usuarios según rol, cercanía
+                    geográfica y relevancia operativa. <br />
+                    Los canales de comunicación están encriptados para garantizar seguridad y estabilidad. <br />
+                    La distribución de alertas y recursos se realiza mediante protocolos adaptativos en tiempo real.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2025 Exodus One | Unidos por la seguridad</p>
+        </footer>
+
+        <script src="assets/js/funcionalidades.js"></script>
+    </body>
+</html>
